@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aniversário BR Mania</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Dancing+Script:wght@700&family=Oswald:wght@400;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #1a0a00;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: 'Oswald', sans-serif;
+  }
+
+  .card {
+    width: 480px;
+    min-height: 700px;
+    background: linear-gradient(160deg, #1a0800 0%, #2d1200 40%, #1a0800 100%);
+    border: 2px solid #c8922a;
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+    padding: 0;
+    box-shadow: 0 0 60px rgba(200, 146, 42, 0.3), inset 0 0 80px rgba(0,0,0,0.5);
+  }
+
+  /* Fundo de madeira / textura */
+  .wood-texture {
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(
+        92deg,
+        transparent,
+        transparent 60px,
+        rgba(180,120,30,0.04) 60px,
+        rgba(180,120,30,0.04) 61px
+      ),
+      repeating-linear-gradient(
+        180deg,
+        transparent,
+        transparent 80px,
+        rgba(0,0,0,0.08) 80px,
+        rgba(0,0,0,0.08) 81px
+      );
+    pointer-events: none;
+  }
+
+  /* Chapéu de cowboy decorativo SVG inline */
+  .hat-bg {
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0.06;
+    width: 420px;
+    pointer-events: none;
+  }
+
+  /* Cordas decorativas */
+  .rope-top {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 8px;
+    background: repeating-linear-gradient(
+      90deg,
+      #c8922a 0px, #a06c18 4px,
+      #c8922a 4px, #e0b050 8px,
+      #a06c18 8px, #c8922a 12px
+    );
+  }
+  .rope-bottom {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 8px;
+    background: repeating-linear-gradient(
+      90deg,
+      #c8922a 0px, #a06c18 4px,
+      #c8922a 4px, #e0b050 8px,
+      #a06c18 8px, #c8922a 12px
+    );
+  }
+
+  /* Stars */
+  .stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .star {
+    position: absolute;
+    background: #e8c870;
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    animation: twinkle 2s infinite alternate;
+  }
+  @keyframes twinkle {
+    0% { opacity: 0.3; transform: scale(1); }
+    100% { opacity: 1; transform: scale(1.2); }
+  }
+
+  .content {
+    position: relative;
+    z-index: 2;
+    padding: 30px 32px 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  /* Viola decorativa topo */
+  .guitar-icon {
+    font-size: 52px;
+    margin-bottom: 4px;
+    filter: drop-shadow(0 0 12px rgba(200,146,42,0.8));
+    animation: float 3s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-8px) rotate(5deg); }
+  }
+
+  .badge-aniversario {
+    background: linear-gradient(135deg, #c8922a, #f0c060, #c8922a);
+    color: #1a0800;
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    padding: 5px 22px;
+    border-radius: 2px;
+    margin-bottom: 12px;
+    clip-path: polygon(8px 0%, calc(100% - 8px) 0%, 100% 50%, calc(100% - 8px) 100%, 8px 100%, 0% 50%);
+  }
+
+  .venue-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 900;
+    color: #f5e0a0;
+    line-height: 1.05;
+    text-shadow: 0 0 30px rgba(200,146,42,0.6), 2px 2px 0 #7a4a00;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+  .venue-name span {
+    color: #c8922a;
+  }
+
+  .venue-sub {
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px;
+    color: #c8922a;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+
+  .divider {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0;
+  }
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #c8922a, transparent);
+  }
+  .divider-icon {
+    color: #c8922a;
+    font-size: 18px;
+  }
+
+  .vibe-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 22px;
+    color: #e8c870;
+    font-weight: 700;
+    margin: 8px 0;
+    text-shadow: 0 0 15px rgba(200,146,42,0.5);
+  }
+
+  .date-block {
+    background: linear-gradient(135deg, rgba(200,146,42,0.15), rgba(200,146,42,0.05));
+    border: 1px solid rgba(200,146,42,0.4);
+    border-radius: 8px;
+    padding: 16px 36px;
+    margin: 14px 0;
+    position: relative;
+  }
+  .date-block::before {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border: 1px solid rgba(200,146,42,0.2);
+    border-radius: 6px;
+    pointer-events: none;
+  }
+  .date-label {
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: #c8922a;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .date-day {
+    font-family: 'Playfair Display', serif;
+    font-size: 64px;
+    font-weight: 900;
+    color: #f0c060;
+    line-height: 1;
+    text-shadow: 0 0 20px rgba(240,192,96,0.5), 3px 3px 0 #7a4a00;
+  }
+  .date-month {
+    font-family: 'Oswald', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: #e0b050;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+  }
+
+  .artists-block {
+    margin: 12px 0;
+    width: 100%;
+  }
+  .artists-label {
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: #c8922a;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .artists-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 900;
+    color: #ffffff;
+    text-shadow: 0 0 20px rgba(200,146,42,0.7), 2px 2px 0 #5a3000;
+    line-height: 1.1;
+  }
+  .artists-name .e {
+    color: #c8922a;
+    font-style: italic;
+    font-size: 22px;
+  }
+  .artists-tag {
+    font-family: 'Oswald', sans-serif;
+    font-size: 12px;
+    color: #a07840;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .time-block {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(90deg, transparent, rgba(200,146,42,0.12), transparent);
+    padding: 12px 24px;
+    border-top: 1px solid rgba(200,146,42,0.3);
+    border-bottom: 1px solid rgba(200,146,42,0.3);
+    margin: 14px 0;
+    width: 100%;
+    justify-content: center;
+  }
+  .time-icon { font-size: 22px; }
+  .time-text {
+    font-family: 'Oswald', sans-serif;
+    font-size: 15px;
+    color: #e8c870;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+  .time-hour {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: #f0c060;
+    text-shadow: 0 0 10px rgba(240,192,96,0.5);
+  }
+
+  .music-notes {
+    position: absolute;
+    font-size: 20px;
+    color: #c8922a;
+    opacity: 0.4;
+    animation: noteFloat 4s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes noteFloat {
+    0% { transform: translateY(0) rotate(-10deg); opacity: 0.2; }
+    50% { opacity: 0.6; }
+    100% { transform: translateY(-40px) rotate(10deg); opacity: 0; }
+  }
+
+  .footer-tag {
+    font-family: 'Oswald', sans-serif;
+    font-size: 12px;
+    color: #7a5a30;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 8px;
+  }
+  .footer-tag strong {
+    color: #c8922a;
+  }
+
+  .emoji-row {
+    font-size: 22px;
+    margin: 6px 0;
+    filter: drop-shadow(0 0 6px rgba(200,146,42,0.6));
+  }
+
+  /* Botas decorativas nos cantos */
+  .corner-deco {
+    position: absolute;
+    font-size: 28px;
+    opacity: 0.18;
+    pointer-events: none;
+  }
+  .corner-deco.tl { top: 18px; left: 16px; transform: scaleX(-1); }
+  .corner-deco.tr { top: 18px; right: 16px; }
+  .corner-deco.bl { bottom: 18px; left: 16px; transform: scaleX(-1) rotate(20deg); }
+  .corner-deco.br { bottom: 18px; right: 16px; transform: rotate(-20deg); }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="rope-top"></div>
+  <div class="rope-bottom"></div>
+  <div class="wood-texture"></div>
+
+  <!-- Stars -->
+  <div class="stars">
+    <div class="star" style="width:8px;height:8px;top:12%;left:8%;animation-delay:0s"></div>
+    <div class="star" style="width:6px;height:6px;top:18%;left:88%;animation-delay:0.7s"></div>
+    <div class="star" style="width:10px;height:10px;top:70%;left:6%;animation-delay:1.2s"></div>
+    <div class="star" style="width:7px;height:7px;top:75%;left:91%;animation-delay:0.4s"></div>
+    <div class="star" style="width:5px;height:5px;top:45%;left:4%;animation-delay:1.8s"></div>
+    <div class="star" style="width:9px;height:9px;top:55%;left:93%;animation-delay:0.9s"></div>
+  </div>
+
+  <!-- Notas musicais flutuantes -->
+  <div class="music-notes" style="bottom:80px;left:24px;animation-delay:0s">♪</div>
+  <div class="music-notes" style="bottom:120px;left:40px;animation-delay:1.5s;font-size:14px">♫</div>
+  <div class="music-notes" style="bottom:80px;right:28px;animation-delay:0.8s">♩</div>
+  <div class="music-notes" style="bottom:130px;right:44px;animation-delay:2.2s;font-size:14px">♬</div>
+
+  <!-- Cantos decorativos -->
+  <div class="corner-deco tl">🤠</div>
+  <div class="corner-deco tr">🤠</div>
+  <div class="corner-deco bl">🥾</div>
+  <div class="corner-deco br">🥾</div>
+
+  <div class="content">
+    <div class="guitar-icon">🎸</div>
+
+    <div class="badge-aniversario">✦ Aniversário ✦</div>
+
+    <div class="venue-name">BR <span>Mania</span></div>
+    <div class="venue-sub">Posto Carga Pesada</div>
+
+    <div class="divider">
+      <div class="divider-line"></div>
+      <div class="divider-icon">⭐</div>
+      <div class="divider-line"></div>
+    </div>
+
+    <div class="vibe-text">A vibe vai ser diferente!</div>
+
+    <div class="date-block">
+      <div class="date-label">✦ Dia ✦</div>
+      <div class="date-day">19</div>
+      <div class="date-month">Junho</div>
+    </div>
+
+    <div class="divider">
+      <div class="divider-line"></div>
+      <div class="divider-icon">🎵</div>
+      <div class="divider-line"></div>
+    </div>
+
+    <div class="emoji-row">🎶 🤠 🎶</div>
+
+    <div class="artists-block">
+      <div class="artists-label">✦ Show com ✦</div>
+      <div class="artists-name">Nil Ângelo <span class="e">&</span> Matheus</div>
+      <div class="artists-tag">♪ O melhor do sertanejo ♪</div>
+    </div>
+
+    <div class="time-block">
+      <div class="time-icon">🕙</div>
+      <div>
+        <div class="time-text">A partir das</div>
+        <div class="time-hour">21:30h</div>
+      </div>
+    </div>
+
+    <div class="divider">
+      <div class="divider-line"></div>
+      <div class="divider-icon">✦</div>
+      <div class="divider-line"></div>
+    </div>
+
+    <div class="footer-tag">Te esperamos lá 🍺 <strong>Vem festejar!</strong></div>
+  </div>
+</div>
+</body>
+</html>
